@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Transition</title>
+    <style>
+        body {
+            background-color: #1d1d1d;
+            color: var(--black);
+            font-family: Zagma, sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.3;
+            color: #1D1D1D;
+        }
+
+        * {
+            box-sizing: border-box;
+
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            padding-left: 25px;
+            padding-right: 25px;
+            margin: auto;
+        }
+
+
+        .menu-header {
+            position: absolute;
+            width: 100%;
+            background-color: #fff;
+            z-index: 1;
+        }
+
+        h1,
+        h2 {
+            font-size: 56px;
+            margin: 0;
+        }
+
+        .menu-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .menu-header img {
+            height: fit-content;
+        }
+
+
+
+        ul {
+
+            padding: 0;
+
+        }
+
+        ul li {
+            list-style: none;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: #121212;
+            font-size: 16px;
+        }
+
+        .menu-header li:last-child a,
+        .glob-btn {
+            background: #3966EA;
+            padding: 12px 52px 12px 20px;
+            border-radius: 100px;
+            color: #fff !IMPORTANT;
+            text-decoration: none;
+            position: relative;
+        }
+
+        a.glob-btn:after {
+            position: absolute;
+            content: "";
+            height: 9px;
+            width: 9px;
+            border-bottom: 1px solid #fff;
+            border-right: 1px solid #fff;
+            transform: rotate(-45deg);
+            top: 17px;
+            right: 22px;
+        }
+
+        a.glob-btn:before {
+            border-bottom: 1px solid #fff;
+            content: "";
+            width: 20px;
+            position: absolute;
+            top: 21.6px;
+            right: 21px;
+        }
+
+        .menu-header li:last-child a:after,
+        .glob-btn:after {
+            position: absolute;
+            content: "";
+            height: 9px;
+            width: 9px;
+            border-bottom: 1px solid #fff;
+            border-right: 1px solid #fff;
+            transform: rotate(-45deg);
+            top: 17px;
+            right: 22px;
+        }
+
+        .menu-header li:last-child a:before,
+        .glob-btn:before {
+            border-bottom: 1px solid #fff;
+            content: "";
+            width: 20px;
+            position: absolute;
+            top: 21.2px;
+            right: 21px;
+        }
+
+
+        .glob-btn {
+            margin-top: 25px;
+            display: block;
+            width: fit-content;
+        }
+
+        .hero_content-text {
+            padding-left: 25px;
+        }
+
+        .container-large {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 1300px;
+
+        }
+
+        .hero_overlay-circle {
+            border-radius: 100rem;
+            width: 32em;
+            height: 32em;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero_overlay-circle img.banner-img {
+            position: absolute;
+            top: 0;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+
+        .section_hero {
+            flex-direction: column;
+            justify-content: center;
+            align-items: stretch;
+            min-height: 100svh;
+            padding-bottom: 0;
+            display: flex;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+        }
+
+        .hero-header_component {
+            z-index: 15;
+            grid-column-gap: 5rem;
+            grid-row-gap: 4rem;
+            grid-template-rows: auto;
+            grid-template-columns: 1fr 1fr;
+            grid-auto-columns: 1fr;
+            align-items: center;
+            display: grid;
+            position: relative
+        }
+
+
+        .hero_image-wrapper {
+            z-index: 1;
+            justify-content: flex-end;
+            align-items: center;
+            display: flex;
+            position: absolute;
+            top: auto;
+            bottom: auto;
+            left: auto;
+            right: 2px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .hero_sticky-wrapper {
+            height: 300svh;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+
+        }
+
+        .content_sticky {
+            z-index: 2;
+            position: relative;
+            height: 1000px;
+            background: #000;
+        }
+
+        .spacer {
+            height: 100svh
+        }
+
+        .hero_main-wrapper {
+            margin-bottom: -100svh;
+            position: relative;
+            background: #fff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(1.03);
+                /* Start slightly zoomed in */
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+                /* Zoom back to normal size */
+            }
+        }
+
+        .sec-img-zoom img {
+            width: 100%;
+            max-width: 540px;
+            margin: auto;
+            display: block;
+            transition: transform 0.3s ease-out;
+            margin-top: 40px;
+        }
+
+        h2.text-size-mega {
+            margin: 0;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 200vh;
+            /* Making the body tall enough to scroll */
+        }
+
+        .sec-img-zoom {
+            background-color: #1D1D1D;
+            position: relative;
+            padding-top: 70px;
+
+        }
+
+        .spacer-1 {
+            padding: 50px 0;
+        }
+
+        .white-text * {
+            color: #fff;
+        }
+
+        .sec-img-zoom .col {
+            max-width: 400px;
+            margin: auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        span.glob-blue {
+            color: #3966ea;
+        }
+
+        .sec-3 img {
+            width: 100%;
+            height: 380px;
+        }
+
+        section.sec-3 {
+            background: #1d1d1d;
+            position: relative;
+        }
+
+        .sec-3 .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding-top: 50px;
+            padding-bottom: 100px;
+
+        }
+
+        .sec-3 .img1 {
+            grid-column: 1 / span 2;
+            grid-row: 1;
+        }
+
+        .sec-3 .img2 {
+            grid-column: 3;
+            grid-row: 1 / span 2;
+            height: 100% !IMPORTANT;
+        }
+
+        .sec-3 .img3 {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .sec-3 .img4 {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .sec-3 .image-to-move {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+
+
+        footer .row-1 {
+            display: grid;
+            grid-template-columns: 0.5fr 1fr 2.5fr;
+            position: relative;
+            padding-bottom: 50px;
+        }
+
+        footer .row-1 li a {
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h3 {
+            font-size: 37px;
+            font-weight: 500;
+        }
+
+        footer .row-2 {
+            display: flex;
+            justify-content: space-between;
+            opacity: 0.6;
+            border-top: 1px solid #fff;
+        }
+
+        footer .row-2 ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        footer .row-2 ul li a {
+            font-size: 16px;
+            font-weight: 100;
+        }
+
+        header .toggle {
+            height: 30px;
+            width: 30px;
+        }
+
+        header .toggle>span {
+            border-bottom: 2px solid #3966ea;
+            margin: 7px 0;
+            display: block;
+        }
+
+        header .toggle {
+            display: none;
+        }
+
+        .footer-logo {
+            transform: rotate(-90deg);
+        }
+
+        /* media css start */
+
+        @media(max-width:980px) {
+
+            h1,
+            h2 {
+                font-size: 40px;
+                margin: 0;
+                line-height: 1em;
+            }
+
+            h3 {
+                font-size: 25px;
+            }
+
+            .menu-header img {
+                max-width: 175px;
+            }
+
+            .hero_main-wrapper {
+                padding-bottom: 50px;
+                padding-top: 25px;
+            }
+
+            .hero_main-wrapper,
+            .hero_main-wrapper div,
+            .spacer {
+                position: relative;
+                min-height: auto;
+                height: auto;
+                margin: unset ! IMPORTANT;
+            }
+
+            .hero-header_component {
+                flex-direction: column;
+                display: flex;
+            }
+
+            .menu-header {
+                position: relative;
+            }
+
+            .hero_overlay-circle {
+                height: 90vw ! IMPORTANT;
+                width: 90vw ! IMPORTANT;
+                margin-bottom: 72px;
+            }
+
+            .hero_overlay-circle img.banner-img {
+                position: relative;
+                border-radius: 100%;
+            }
+
+            .menu-header ul {
+                background: white ! IMPORTANT;
+                position: absolute;
+                top: 80px;
+                width: calc(100% - 50px);
+                height: fit-content;
+                padding: 18px 0;
+                text-align: center;
+                border-radius: 25px;
+                border: 2px solid #3966ea;
+                z-index: 1;
+                left: 50%;
+                transform: translateX(-50%);
+                display: none;
+            }
+
+            .menu-header ul li {
+                display: flex;
+                width: 100%;
+                justify-content: center;
+                margin: 16px 0;
+            }
+
+            header .toggle {
+                display: block;
+            }
+
+
+            .sec-3 .container * {
+                grid-column: unset;
+                grid-row: unset;
+            }
+
+            .sec-3 .container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+
+        }
+
+
+        @media(min-width:981px) {
+            section.sec-3 {
+                padding-top: 50px;
+            }
+
+            .menu-header ul {
+                display: flex;
+                align-items: center;
+
+                gap: 40px;
+            }
+        }
+
+        @media only screen and (max-width: 1000px) and (min-width: 900px) {
+            .hero_content-text {
+                padding-right: 30px
+            }
+
+        }
+
+        @media(max-width:481px) {
+
+            .sec-3 .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media(max-width:767px) {
+            footer .row-2 ul {
+                flex-direction: column;
+            }
+
+            footer .row-2 {
+                display: flex;
+                text-align: center;
+                flex-direction: column-reverse;
+                align-items: center;
+                padding: 40px 25px;
+            }
+
+            .sec-3 .image-to-move {
+                height: auto !important;
+                aspect-ratio: 1/1;
+            }
+
+            footer .row-1,
+            footer .row-2 {
+                grid-template-columns: 1fr;
+                text-align: center;
+                flex-direction: column;
+                align-items: center;
+
+            }
+            .footer-logo{
+                transform: unset;
+            }
+
+
+
+
+            .sec-3 .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="menu-header">
+        <div class="container">
+            <img src="http://jmbliss.com/wp-content/uploads/2024/08/LOGO-1.png" alt="logo">
+
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Our Story</a></li>
+                <li><a href="">Our Methodology</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+
+            <div class="toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="hero_main-wrapper">
+        <div class="hero_sticky-wrapper">
+            <header class="section_hero">
+                <div class="hero_content">
+                    <div class="padding-global">
+                        <div class="container-large">
+                            <div class="w-layout-grid hero-header_component">
+                                <div data-w-id="953d618e-3c44-b0a9-220c-19d75773fb73" style="opacity: 1;"
+                                    class="hero_content-text">
+                                    <h1>Lorem ipsum dolor sit amet.</h1>
+
+                                    <p>Lorem ipsum dolor sit amet consectetur. Faucibus nunc in quis auctor dictumst non
+                                        consectetur.
+                                        In quis dolor orci volutpat. Porta adipiscing tortor imperdiet penatibus mauris
+                                        molestie. </p>
+                                    <a href="#" class="glob-btn">Contact</a>
+                                </div>
+
+                                <div id="wrapper" data-w-id="953d618e-3c44-b0a9-220c-19d75773fb7f"
+                                    style="transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); opacity: 1; transform-style: preserve-3d;"
+                                    class="hero_image-wrapper">
+                                    <div class="hero_overlay-circle"
+                                        style="width: 516.319px; height: 516.319px; border-radius: 1600px; margin-right: 0px; box-shadow: rgba(56, 6, 36, 0.5) 0px 5px 50px 0px inset;">
+                                        <div class="hero_audio-wrapper">
+                                            <div class="hero_audio-item-wrapper"
+                                                style="transform: translate(0px, 0rem); margin-left: 0%; margin-top: 0%; height: 100%; padding-top: 0px;">
+                                            </div>
+                                        </div>
+                                        <img src="http://jmbliss.com/wp-content/uploads/2024/08/Desktop-5.png"
+                                            alt="banner" class="banner-img">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+        </div>
+        <div class="spacer"></div>
+    </div>
+
+
+    <section class="sec-2">
+        <div class="sec-img-zoom scroll-section white-text">
+            <div class="container">
+                <div class="col">
+                    <h2>Lorem<span class="glob-blue"> ipsum</span> <span class="glob-blue">dolor</span> sit amet.</h2>
+                    <p>Lorem ipsum dolor sit amet consectetur. Faucibus nunc in quis auctor dictumst non consectetur.
+                        In quis dolor orci volutpat. Porta adipiscing tortor imperdiet penatibus mauris molestie. </p>
+                    <a href="#" class="glob-btn">Contact</a>
+                </div>
+                <img src="http://jmbliss.com/wp-content/uploads/2024/08/Group-1.png" alt="banner" class="image-to-move">
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="sec-3">
+        <div class="container grid">
+            <img src="http://jmbliss.com/wp-content/uploads/2024/08/Desktop-5.png" alt="banner"
+                class="image-to-move img1">
+            <img src="http://jmbliss.com/wp-content/uploads/2024/08/Desktop-5.png" alt="banner"
+                class="image-to-move img2">
+            <img src="http://jmbliss.com/wp-content/uploads/2024/08/Desktop-5.png" alt="banner"
+                class="image-to-move img3">
+            <img src="http://jmbliss.com/wp-content/uploads/2024/08/Desktop-5.png" alt="banner"
+                class="image-to-move img4">
+        </div>
+
+    </section>
+
+
+    <!-- footer -->
+
+    <footer class="white-text">
+        <div class="container row-1">
+            <div class="footer-logo">
+                <img src="https://jmbliss.com/wp-content/uploads/2024/08/LOGO-1.png" alt="logo">
+            </div>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Our Story</a></li>
+                <li><a href="">Our Methodology</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+
+            <div class="col">
+                <h3>
+                    Together, we can create a more
+                    Culture-ForwardTM world.
+                </h3>
+            </div>
+
+        </div>
+
+
+        <div class="container row-2">
+            <p>Copyright, All rights reserved.</p>
+
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Our Story</a></li>
+                <li><a href="">Our Methodology</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"
+        integrity="sha512-Ic9xkERjyZ1xgJ5svx3y0u3xrvfT/uPkV99LBwe68xjy/mGtO+4eURHZBW2xW4SZbFrF1Tf090XqB+EVgXnVjw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+
+        // header
+        jQuery(document).ready(function () {
+            jQuery(".toggle").click(function () {
+                jQuery("header ul").slideToggle();
+            });
+        });
+
+
+
+
+        let timeline;
+        // Declare the timeline variable outside the function scope
+
+        function runAnimation() {
+            // Destroy the previous ScrollTrigger instance if it exists
+            if (timeline) {
+                timeline.scrollTrigger.kill();
+                timeline.kill();
+                timeline = null;
+            }
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            const screenWidth = window.innerWidth || document.documentElement.clientWidth;
+            let negativeMarginRight;
+
+            if (screenWidth <= 1280) {
+                negativeMarginRight = "-0.01rem";
+            } else {
+                negativeMarginRight = "calc(-1 * (100vw - 1280px) / 2)";
+            }
+
+            console.log(negativeMarginRight);
+
+            if (screenWidth > 980) {
+                const heroOverlayCircle = document.querySelector('.hero_overlay-circle');
+                const heroAudioWrapper = document.querySelector('.hero_audio-wrapper');
+                const heroSection = document.querySelector('.section_hero');
+                const heroImageWrapper = document.querySelector('.hero_image-wrapper');
+                const heroStickySection = document.querySelector('.hero_sticky-wrapper');
+                const heroAudioItem = document.querySelector('.hero_audio-item-wrapper');
+                const heroOddComponent = document.querySelectorAll('.hero_component.is-odd');
+                const heroComponent = document.querySelectorAll('.hero_component');
+
+                let heroAudioItemHeight = heroAudioItem.offsetHeight;
+                let marginTop = ((1.02 * window.innerHeight) - heroAudioItemHeight) / 2;
+
+                let easingValue = "Power1.easeOut";
+
+                timeline = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: heroStickySection,
+                        start: "top top",
+                        end: "bottom-=100 bottom",
+                        scrub: true
+                    }
+                });
+
+                timeline.to(heroOverlayCircle, {
+                    width: "100vw",
+                    duration: 1,
+                    ease: easingValue
+                }).to(heroOverlayCircle, {
+                    height: "100vh",
+                    duration: 1,
+                    ease: easingValue
+                }, "<").to(heroOverlayCircle, {
+                    borderRadius: "0",
+                    duration: 1,
+                    ease: easingValue
+                }, "<").to(heroOverlayCircle, {
+                    boxShadow: "0 0 0 0",
+                    duration: 1,
+                    ease: easingValue
+                }, "<")// .to(heroImageWrapper, { marginBottom: "-61px", duration: 1, ease: easingValue }, "<")
+                    .to(heroAudioItem, {
+                        skewX: "0deg",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        marginLeft: "0%",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        marginTop: "0%",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        scale: "1",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        rotate: "0deg",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        translateY: "0rem",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroOddComponent, {
+                        translateX: "-19.2em",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        height: "100%",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroComponent, {
+                        skewX: "0deg",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        paddingTop: marginTop,
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroOverlayCircle, {
+                        marginRight: negativeMarginRight,
+                        duration: 1,
+                        ease: easingValue
+                    }, "<").to(heroAudioItem, {
+                        skewY: "0deg",
+                        duration: 1,
+                        ease: easingValue
+                    }, "<");
+            }
+        }
+
+        // Run the function once when the DOM is ready
+        document.addEventListener("DOMContentLoaded", runAnimation);
+
+        // Rerun the function whenever the window is resized
+        window.addEventListener("resize", runAnimation);
+
+
+
+
+        // second animation
+        document.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('.scroll-section');
+            sections.forEach(section => {
+                const image = section.querySelector('.image-to-move');
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const scrollPosition = window.scrollY + window.innerHeight;
+
+                if (scrollPosition > sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    const percentage = (scrollPosition - sectionTop) / sectionHeight;
+                    const scaleValue = 0.2 + (percentage * 0.7); // Scale from 0.3 to 1
+                    image.style.transform = `scale(${scaleValue})`;
+                } else if (scrollPosition >= sectionTop + sectionHeight) {
+                    image.style.transform = `scale(1)`; // Ensure it stays at 1 after passing the section
+                } else {
+                    image.style.transform = `scale(0.2)`; // Ensure it resets to 0.3 if not in section
+                }
+            });
+        });
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
